@@ -19,6 +19,7 @@ export const PlaygroundCard = ({ title, trigger, children, className, codePath }
   const [isCopied, setIsCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { activeFilters } = useFilterStore();
+  const playSound = useBubbleSound();
 
   // 1. Filter by Trigger
   if (activeFilters.trigger && activeFilters.trigger !== trigger) {
@@ -55,7 +56,7 @@ export const PlaygroundCard = ({ title, trigger, children, className, codePath }
   };
 
   return (
-    <div className="group relative bg-surface-50 border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 transition-colors duration-500" onMouseEnter={useBubbleSound()}>
+    <div className="group relative bg-surface-50 border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 transition-colors duration-500" onMouseEnter={playSound}>
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-white/5 bg-white/[0.02]">
         <div className="flex flex-col">
